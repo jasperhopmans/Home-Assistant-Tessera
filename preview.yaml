@@ -1,0 +1,37 @@
+tiles:
+  - tile: desk
+    name: Kantoor
+    options: { light: light.kantoor, scene_1: scene.kantoor_concentreren, scene_2: scene.kantoor_lezen, scene_3: scene.kantoor_ontspannen, scene_4: scene.kantoor_nachtlampje, music: media_player.office, timer: timer.idle, heating: climate.office, doorbell: event.doorbell }
+    sizes: [full]
+    then: [[0.40, 0.40]]
+  - tile: desk
+    name: Working
+    options: { light: light.office, music: media_player.office, timer: timer.focus, heating: climate.office, doorbell: event.doorbell }
+    sizes: [2x2, 2x3, full]
+  - tile: desk
+    name: Quiet
+    options: { light: light.dark, music: media_player.idle, timer: timer.idle, heating: climate.off }
+    sizes: [2x2, full]
+  - tile: desk
+    name: Ringing
+    options: { light: light.office, music: media_player.office, timer: timer.focus, doorbell: binary_sensor.doorbell }
+    sizes: [full]
+  - tile: desk
+    name: Nothing chosen
+    sizes: [2x2]
+states:
+  light.kantoor: { state: "on", attributes: { friendly_name: Kantoor, brightness: 255, color_temp_kelvin: 4300 } }
+  scene.kantoor_concentreren: { state: unknown, attributes: { friendly_name: Kantoor Concentreren } }
+  scene.kantoor_lezen: { state: unknown, attributes: { friendly_name: Kantoor Lezen } }
+  scene.kantoor_ontspannen: { state: unknown, attributes: { friendly_name: Kantoor Ontspannen } }
+  scene.kantoor_nachtlampje: { state: unknown, attributes: { friendly_name: Kantoor Nachtlampje } }
+  light.office: { state: "on", attributes: { brightness: 255, color_temp_kelvin: 5000 } }
+  light.dark: { state: "off", attributes: { brightness: null, color_temp_kelvin: null } }
+  media_player.office: { state: playing, attributes: { media_title: Morning Light Over Water, media_artist: Nova Coast, volume_level: 0.35 } }
+  media_player.idle: { state: idle, attributes: {} }
+  timer.focus: { state: active, attributes: { finishes_at: "{now+42m}", remaining: "0:42:00" } }
+  timer.idle: { state: idle, attributes: {} }
+  climate.office: { state: heat, attributes: { temperature: 20.5, current_temperature: 19.8, min_temp: 5, max_temp: 25 } }
+  climate.off: { state: "off", attributes: { temperature: null, current_temperature: 18.2, min_temp: 5, max_temp: 25 } }
+  event.doorbell: { state: "2026-12-28T16:20:00.000+00:00", attributes: {} }
+  binary_sensor.doorbell: { state: "on", attributes: {} }

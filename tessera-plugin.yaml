@@ -1,0 +1,52 @@
+# Office desk: the light, the music, a focus timer, the heating and the doorbell of a home office on one tile.
+id: office_desk
+version: 0.1.0
+api: "0.31"
+icon: desk
+maintainer: change-me
+license: MIT
+stage: beta
+topics: [home, time]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 24
+
+attributes: [ai-developed]
+permissions:
+  home_assistant_actions:
+    - light.turn_on
+    - light.turn_off
+    - media_player.media_play_pause
+    - media_player.media_pause
+    - media_player.media_next_track
+    - media_player.volume_set
+    - media_player.volume_up
+    - media_player.volume_down
+    - timer.start
+    - timer.cancel
+    - script.turn_on
+    - scene.turn_on
+    - climate.set_temperature
+
+tiles:
+  - id: desk
+    name: tile_name
+    icon: desk
+    sizes: { min: 2x2, max: 4x4, full: true }
+    memory: 1600
+    example: tile_example
+    options:
+      - { id: light, kind: entity, domains: [light], attributes: [brightness, color_temp_kelvin], label: opt_light }
+      # Four scenes of the person's own (Hue's, or any other) on the preset keys; an empty one keeps the plugin's preset.
+      - { id: scene_1, kind: entity, domains: [scene], group: group_scenes, label: opt_scene_1, hint: opt_scene_hint }
+      - { id: scene_2, kind: entity, domains: [scene], group: group_scenes, label: opt_scene_2 }
+      - { id: scene_3, kind: entity, domains: [scene], group: group_scenes, label: opt_scene_3 }
+      - { id: scene_4, kind: entity, domains: [scene], group: group_scenes, label: opt_scene_4 }
+      - { id: music, kind: entity, domains: [media_player], attributes: [media_title, media_artist, volume_level], label: opt_music }
+      - { id: timer, kind: entity, domains: [timer], attributes: [finishes_at, remaining], label: opt_timer, hint: opt_timer_hint }
+      - { id: minutes, kind: number, min: 5, max: 180, step: 5, unit: min, default: 50, label: opt_minutes }
+      - { id: focus_light, kind: toggle, default: true, label: opt_focus_light }
+      - { id: focus_start, kind: entity, domains: [script, scene], label: opt_focus_start, hint: opt_focus_start_hint }
+      - { id: heating, kind: entity, domains: [climate], attributes: [temperature, current_temperature, min_temp, max_temp], label: opt_heating }
+      - { id: doorbell, kind: entity, domains: [event, binary_sensor, input_boolean], label: opt_doorbell, hint: opt_doorbell_hint }
